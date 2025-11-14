@@ -1,0 +1,455 @@
+/* ================= NAVBAR BASE ================= */
+.topbar {
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(20, 20, 20, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  font-family: "Inter", Arial, sans-serif;
+  box-shadow: 0 6px 18px rgba(16, 24, 40, 0.06);
+}
+
+/* inner container */
+.topbar-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+}
+
+/* ================= LEFT: LOGO ================= */
+.left-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  margin-left: -4px;
+}
+
+.logo-img {
+  height: 34px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.explore {
+  color: #6b7280;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* ================= CENTER: SEARCH ================= */
+.search-wrap {
+  flex: 1 1 560px;
+  max-width: 760px;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+/* Default Search Input */
+.search-input {
+  width: 100%;
+  height: 20px;
+  padding: 12px 18px;
+  padding-left: 54px;              /* space for SVG icon */
+  border-radius: 999px;            /* perfect pill */
+  border: 1px solid #d1d7dc;       /* ORIGINAL Udemy gray - kept intact */
+  background: #fff;
+
+  font-family: "Inter", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: #1c1d1f;
+
+  transition: border-color 0.22s ease;
+  outline: none;
+}
+
+/* Focused Search Input → Udemy purple */
+.search-input:focus {
+  border-color: #5624d0 !important;
+  outline: none;
+  box-shadow: none;
+}
+
+/* Search SVG Button */
+.search-icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  margin: 0;
+
+  background: transparent;
+  border: none;
+  cursor: pointer;
+
+  color: #6a6f73;    /* Udemy gray */
+  transition: color 0.22s ease;
+}
+
+/* Icon turns purple when input focused */
+.search-wrap:focus-within .search-icon {
+  color: #5624d0 !important;
+}
+
+/* ================= RIGHT NAV ITEMS ================= */
+.right-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Navigation links */
+.nav-links {
+  display: flex;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Default nav links */
+.nav-links li a,
+.nav-links li a:visited,
+.nav-links li a:focus,
+.nav-links li a:active {
+  color: #374151 !important;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: transparent !important;
+
+  white-space: nowrap;            /* FIX: No wrapping */
+  transition: color 0.2s ease, background 0.2s ease, transform 0.12s ease;
+}
+
+/* Hover → Purple pill */
+.nav-links li a:hover {
+  background: rgba(124, 58, 237, 0.08) !important;
+  color: #6f21d1 !important;
+  transform: translateY(-1px);
+}
+
+/* ================= ICON BUTTONS ================= */
+.icon-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 8px;
+  color: #374151;
+}
+
+/* ================= AUTH BUTTONS ================= */
+.btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-outline {
+  border: 1px solid rgba(20, 20, 20, 0.08);
+  background: transparent;
+  color: #374151;
+}
+
+.btn-primary {
+  background: #7c3aed;
+  border: 1px solid #7c3aed;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.18);
+}
+
+/* ================= MOBILE ================= */
+.mobile-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+@media (max-width: 980px) {
+  .nav-links {
+    display: none;
+  }
+  .mobile-toggle {
+    display: block;
+  }
+  .search-wrap {
+    max-width: 450px;
+  }
+}
+
+@media (max-width: 700px) {
+  .search-wrap {
+    display: none;
+  }
+  .explore {
+    display: none;
+  }
+}
+
+/* ======================= EXPLORE DROPDOWN APPEND ======================= */
+
+/* Explore wrapper */
+.explore-wrap {
+  position: relative;
+  display: inline-block;
+  margin-left: 6px;
+  z-index: 1400;
+}
+
+/* EXPLORE BUTTON - default style like first image (muted gray, no arrow) */
+.explore-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 4px;
+  border-radius: 6px;
+  background: transparent;
+  color: #4b5563;                /* muted gray like first image */
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Hide the down chevron completely (remove arrow) */
+.chev-down {
+  display: none !important;
+}
+
+/* On hover: change color to purple and show full-row subtle lilac background for left items in dropdown */
+.explore-wrap:hover .explore-btn,
+.explore-wrap:focus-within .explore-btn {
+  color: #6f21d1 !important; /* purple when hovered/open */
+  background: rgba(124,58,237,0.02); /* extremely subtle lift (optional) */
+  border-radius: 6px;
+}
+
+/* dropdown panel base (hidden) */
+.explore-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  width: 880px;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid rgba(16,24,40,0.06);
+  box-shadow: 0 20px 40px rgba(16,24,40,0.12);
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 160ms ease, transform 180ms ease;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* reveal on hover/focus-within */
+.explore-wrap:hover .explore-dropdown,
+.explore-wrap:focus-within .explore-dropdown {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* panel layout */
+.explore-panel { display: flex; gap: 0; padding: 22px; align-items: stretch; }
+
+/* columns */
+.left-col { width: 340px; padding-right: 22px; }
+.right-col { flex: 1; padding-left: 22px; }
+
+/* divider */
+.explore-divider { width: 1px; background: rgba(16,24,40,0.06); margin: 0 6px; }
+
+/* HEADINGS — make heading darker/bolder like your screenshot */
+.panel-heading {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+  color: #111827;       /* darker heading color */
+  font-weight: 800;     /* bolder heading */
+}
+
+.panel-heading.small {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #6b7280;
+  font-weight: 600;
+}
+
+/* lists */
+.panel-list { list-style: none; padding: 0; margin: 0; }
+
+/* ITEMS — default (slightly reduced boldness as requested) */
+.panel-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 6px;
+  border-radius: 6px;
+  background: transparent;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 400;          /* reduced boldness for list items */
+  cursor: pointer;
+  border: none;
+  transition: background 160ms ease, color 120ms ease;
+}
+
+/* Hover on left-column items — full-row lilac background like your screenshot */
+.left-col .panel-item:hover,
+.left-col .panel-item:focus {
+  background: rgba(124,58,237,0.15);  /* slightly stronger lilac to match image */
+  color: #111827;
+}
+
+/* Remove default active background — only show highlight on hover now.
+   (If you later want an explicit "active" state, we can add a specific class
+    that only applies when the dropdown is open and an item is selected.) */
+/* .left-col .panel-item.active { ... }  <-- intentionally removed to avoid default highlight */
+
+/* hover on right-col items (keeps subtle) */
+.right-col .panel-item:hover {
+  background: rgba(16,24,40,0.03);
+  color: #374151;
+}
+
+/* small chevron on the right of left column */
+.chev-right {
+  color: #4b5563; /* ensure arrow uses this muted gray */
+  opacity: 1;
+  flex-shrink: 0;
+}
+
+/* right column items have slightly more vertical spacing */
+.right-list .panel-item { padding: 10px 8px; }
+
+/* subtle separators inside left column */
+.panel-divider { height: 1px; margin: 14px 0; border: 0; background: rgba(16,24,40,0.04); }
+
+/* women empowerment content wrapper (optional, use in JSX as .women-panel) */
+.women-panel {
+  padding: 12px 10px;
+  font-size: 14px;
+  color: #374151;
+  background: #fff;
+}
+
+/* two-column visual split inside left column */
+.left-col .categories .panel-item { padding-right: 8px; }
+
+/* small responsive tweak */
+@media (max-width: 1100px) {
+  .explore-dropdown { left: 6px; width: calc(100vw - 40px); }
+}
+
+/* ================== UIDE OVERIDES: pill size + alignment (append-only) ================== */
+
+/* keep original border color; only adjust sizes and alignment */
+:root {
+  --topnav-search-height: 40px;
+  --topnav-search-radius: 28px;
+}
+
+/* SEARCH: apply comfortable height and pill shape but keep original border color */
+.topbar .search-input {
+  height: var(--topnav-search-height);
+  line-height: var(--topnav-search-height);
+  border-radius: var(--topnav-search-radius);
+  padding-left: 54px;   /* keep icon spacing */
+  padding-right: 18px;
+  box-sizing: border-box;
+  /* DO NOT change border color here — foundation code uses #d1d7dc */
+}
+
+/* ensure icon stays vertically centered */
+.topbar .search-icon {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* NAV ITEMS: vertically align links to visually match search height */
+.nav-links li a,
+.nav-links li a:visited,
+.nav-links li a:focus,
+.nav-links li a:active {
+  display: inline-flex;
+  align-items: center;
+  height: calc(var(--topnav-search-height) - 8px);
+  padding: 6px 12px;
+  white-space: nowrap;
+}
+
+/* set a safe max width so long labels don't break layout */
+.nav-links li {
+  display: inline-block;
+  max-width: 220px;
+  vertical-align: middle;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Align auth buttons to the same baseline/height */
+.btn, .btn-outline, .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--topnav-search-height) - 8px);
+  padding: 6px 12px;
+  gap: 6px;
+}
+
+/* reduce spacing slightly for tighter header */
+.right-group {
+  gap: 10px;
+  align-items: center;
+}
+
+/* remove hover lift if it misaligns things; keep subtle hover bg */
+.nav-links li a:hover {
+  transform: translateY(0);
+}
+
+/* responsiveness tweaks */
+@media (max-width: 1100px) {
+  .nav-links li { max-width: 160px; }
+}
+
+@media (max-width: 980px) {
+  .nav-links { display: none; }
+  .search-wrap { max-width: 450px; }
+}
+
+@media (max-width: 700px) {
+  .search-wrap { display: none; }
+  .explore { display: none; }
+}
